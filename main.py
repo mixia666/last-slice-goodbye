@@ -30,6 +30,10 @@ def validate_line(text):
     if not text.strip():
         raise ValueError("line must not be only whitespace")
     text.encode("utf-8")
+    if "\n" in text.rstrip("\n"):
+        raise ValueError("line must be a single line")
+    if text.rstrip("\n") != text.rstrip():
+        raise ValueError("line must not have trailing whitespace")
 
 
 def output_path():
